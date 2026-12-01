@@ -1,0 +1,34 @@
+version: 2
+
+sources:
+  - name: dds
+    schema: sovetbekuulu_dds
+    tables:
+      - name: dds_dim_company
+        columns:
+          - name: cik
+            tests: [not_null]
+      - name: dds_fact_filing
+        columns:
+          - name: accession_number
+            tests: [unique, not_null]
+      - name: dds_fact_financial
+
+models:
+  - name: company_current
+    description: "Текущие версии компаний (SCD2, is_current)"
+
+  - name: dm_company_summary
+    description: "Витрина по компаниям: подачи и последние годовые показатели"
+    columns:
+      - name: cik
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: source('dds', 'dds_dim_company')
+              field: cik
+      - name: ticker
+        tests: [not_null]
+      - name: filings_cnt
+        tests: [not_null]

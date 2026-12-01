@@ -1,0 +1,23 @@
+{
+  "name": "company-source-sovetbekuulu",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "plugin.name": "pgoutput",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.dbname": "aiacademy",
+    "database.user": "sovetbekuulu",
+    "database.password": "${PG_PASSWORD}",
+    "topic.prefix": "sovetbekuulu",
+    "table.include.list": "sovetbekuulu.company",
+    "slot.name": "dbz_company_sovetbekuulu",
+    "publication.name": "dbz_company_sovetbekuulu",
+    "publication.autocreate.mode": "disabled",
+    "snapshot.mode": "when_needed",
+    "tombstones.on.delete": "true",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "true",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "true"
+  }
+}

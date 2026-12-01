@@ -1,0 +1,12 @@
+sovetbekuulu:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      port: 5432
+      user: sovetbekuulu
+      password: "{{ env_var('PG_PASSWORD') }}"
+      dbname: aiacademy
+      schema: sovetbekuulu_datamart
+      threads: 2

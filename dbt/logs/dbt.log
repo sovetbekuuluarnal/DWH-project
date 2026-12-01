@@ -1,0 +1,1442 @@
+[0m16:12:28.985684 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75de6863c8d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75de6847bb10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75de6863cbd0>]}
+
+
+============================== 16:12:28.988978 | b24eaccd-6a32-4f07-af68-d9288b842b9b ==============================
+[0m16:12:28.988978 [info ] [MainThread]: Running with dbt=1.8.8
+[0m16:12:28.989468 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '.', 'fail_fast': 'False', 'warn_error': 'None', 'log_path': '/home/jovyan/work/dags/dag/sovetbekuulu/dbt/logs', 'version_check': 'True', 'debug': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'invocation_command': 'dbt debug --profiles-dir .', 'static_parser': 'True', 'log_format': 'default', 'target_path': 'None', 'introspect': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m16:12:29.006863 [info ] [MainThread]: dbt version: 1.8.8
+[0m16:12:29.007352 [info ] [MainThread]: python version: 3.11.6
+[0m16:12:29.007637 [info ] [MainThread]: python path: /opt/conda/bin/python3.11
+[0m16:12:29.007865 [info ] [MainThread]: os info: Linux-7.0.0-43-generic-x86_64-with-glibc2.35
+[0m16:12:29.072533 [info ] [MainThread]: Using profiles dir at .
+[0m16:12:29.073158 [info ] [MainThread]: Using profiles.yml file at ./profiles.yml
+[0m16:12:29.073581 [info ] [MainThread]: Using dbt_project.yml file at /home/jovyan/work/dags/dag/sovetbekuulu/dbt/dbt_project.yml
+[0m16:12:29.074380 [info ] [MainThread]: adapter type: postgres
+[0m16:12:29.074803 [info ] [MainThread]: adapter version: 1.9.1
+[0m16:12:29.139439 [info ] [MainThread]: Configuration:
+[0m16:12:29.139866 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m16:12:29.140115 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m16:12:29.140303 [info ] [MainThread]: Required dependencies:
+[0m16:12:29.140521 [debug] [MainThread]: Executing "git --help"
+[0m16:12:29.143421 [debug] [MainThread]: STDOUT: "b"usage: git [--version] [--help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--super-prefix=<path>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m16:12:29.144070 [debug] [MainThread]: STDERR: "b''"
+[0m16:12:29.144447 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m16:12:29.144851 [info ] [MainThread]: Connection:
+[0m16:12:29.145290 [info ] [MainThread]:   host: postgres
+[0m16:12:29.145682 [info ] [MainThread]:   port: 5432
+[0m16:12:29.146045 [info ] [MainThread]:   user: sovetbekuulu
+[0m16:12:29.146405 [info ] [MainThread]:   database: aiacademy
+[0m16:12:29.146750 [info ] [MainThread]:   schema: sovetbekuulu_datamart
+[0m16:12:29.147104 [info ] [MainThread]:   connect_timeout: 10
+[0m16:12:29.147476 [info ] [MainThread]:   role: None
+[0m16:12:29.147824 [info ] [MainThread]:   search_path: None
+[0m16:12:29.148159 [info ] [MainThread]:   keepalives_idle: 0
+[0m16:12:29.148504 [info ] [MainThread]:   sslmode: None
+[0m16:12:29.148831 [info ] [MainThread]:   sslcert: None
+[0m16:12:29.149147 [info ] [MainThread]:   sslkey: None
+[0m16:12:29.149473 [info ] [MainThread]:   sslrootcert: None
+[0m16:12:29.149828 [info ] [MainThread]:   application_name: dbt
+[0m16:12:29.150175 [info ] [MainThread]:   retries: 1
+[0m16:12:29.150801 [info ] [MainThread]: Registered adapter: postgres=1.9.1
+[0m16:12:29.156142 [debug] [MainThread]: Acquiring new postgres connection 'debug'
+[0m16:12:29.178160 [debug] [MainThread]: Using postgres connection "debug"
+[0m16:12:29.178633 [debug] [MainThread]: On debug: select 1 as id
+[0m16:12:29.178869 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:12:29.184468 [debug] [MainThread]: SQL status: SELECT 1 in 0.005 seconds
+[0m16:12:29.185441 [debug] [MainThread]: On debug: Close
+[0m16:12:29.185876 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m16:12:29.186191 [info ] [MainThread]: [32mAll checks passed![0m
+[0m16:12:29.186978 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": true, "command_wall_clock_time": 0.2335855, "process_user_time": 1.174471, "process_kernel_time": 0.163343, "process_mem_max_rss": "108260", "process_in_blocks": "30384", "process_out_blocks": "24"}
+[0m16:12:29.187523 [debug] [MainThread]: Command `dbt debug` succeeded at 16:12:29.187381 after 0.23 seconds
+[0m16:12:29.187869 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m16:12:29.188315 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75de6876eb90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75de67b477d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75de66fea2d0>]}
+[0m16:12:29.188703 [debug] [MainThread]: Flushing usage events
+[0m16:12:31.769459 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ebc8a408d90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ebc8a3f1d50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ebc8a403fd0>]}
+
+
+============================== 16:12:31.773301 | 2f33de7b-d3dc-44ba-8015-5696a13c4a8a ==============================
+[0m16:12:31.773301 [info ] [MainThread]: Running with dbt=1.8.8
+[0m16:12:31.774036 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'debug': 'False', 'fail_fast': 'False', 'log_path': '/home/jovyan/work/dags/dag/sovetbekuulu/dbt/logs', 'profiles_dir': '.', 'version_check': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'False', 'quiet': 'False', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'invocation_command': 'dbt run --profiles-dir .', 'static_parser': 'True', 'log_format': 'default', 'target_path': 'None', 'introspect': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m16:12:32.029163 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '2f33de7b-d3dc-44ba-8015-5696a13c4a8a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ebc8a4b8950>]}
+[0m16:12:32.063526 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '2f33de7b-d3dc-44ba-8015-5696a13c4a8a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ebc8c0b5e10>]}
+[0m16:12:32.064257 [info ] [MainThread]: Registered adapter: postgres=1.9.1
+[0m16:12:32.073451 [debug] [MainThread]: checksum: ec53e341a936509427e16df1c646386a84befec52c1957e3f4359fbc36fc93f5, vars: {}, profile: , target: , version: 1.8.8
+[0m16:12:32.074119 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m16:12:32.074475 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '2f33de7b-d3dc-44ba-8015-5696a13c4a8a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ebc89723b50>]}
+[0m16:12:32.783589 [warn ] [MainThread]: [[33mWARNING[0m]: Deprecated functionality
+The `tests` config has been renamed to `data_tests`. Please see
+https://docs.getdbt.com/docs/build/data-tests#new-data_tests-syntax for more
+information.
+[0m16:12:32.784440 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '2f33de7b-d3dc-44ba-8015-5696a13c4a8a', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ebc88f71990>]}
+[0m16:12:33.165614 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '2f33de7b-d3dc-44ba-8015-5696a13c4a8a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ebc8afdbe10>]}
+[0m16:12:33.249545 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '2f33de7b-d3dc-44ba-8015-5696a13c4a8a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ebc88778cd0>]}
+[0m16:12:33.250062 [info ] [MainThread]: Found 2 models, 8 data tests, 3 sources, 424 macros
+[0m16:12:33.250358 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '2f33de7b-d3dc-44ba-8015-5696a13c4a8a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ebc88bdce90>]}
+[0m16:12:33.251883 [info ] [MainThread]: 
+[0m16:12:33.252439 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m16:12:33.253241 [debug] [ThreadPool]: Acquiring new postgres connection 'list_aiacademy'
+[0m16:12:33.282296 [debug] [ThreadPool]: Using postgres connection "list_aiacademy"
+[0m16:12:33.282692 [debug] [ThreadPool]: On list_aiacademy: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "connection_name": "list_aiacademy"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m16:12:33.282925 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:12:33.289419 [debug] [ThreadPool]: SQL status: SELECT 362 in 0.006 seconds
+[0m16:12:33.291867 [debug] [ThreadPool]: On list_aiacademy: Close
+[0m16:12:33.293761 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_aiacademy, now list_aiacademy_sovetbekuulu_datamart)
+[0m16:12:33.300989 [debug] [ThreadPool]: Using postgres connection "list_aiacademy_sovetbekuulu_datamart"
+[0m16:12:33.301592 [debug] [ThreadPool]: On list_aiacademy_sovetbekuulu_datamart: BEGIN
+[0m16:12:33.302031 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m16:12:33.309142 [debug] [ThreadPool]: SQL status: BEGIN in 0.007 seconds
+[0m16:12:33.309584 [debug] [ThreadPool]: Using postgres connection "list_aiacademy_sovetbekuulu_datamart"
+[0m16:12:33.309843 [debug] [ThreadPool]: On list_aiacademy_sovetbekuulu_datamart: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "connection_name": "list_aiacademy_sovetbekuulu_datamart"} */
+select
+      'aiacademy' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'sovetbekuulu_datamart'
+    union all
+    select
+      'aiacademy' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'sovetbekuulu_datamart'
+    union all
+    select
+      'aiacademy' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'sovetbekuulu_datamart'
+  
+[0m16:12:33.315687 [debug] [ThreadPool]: SQL status: SELECT 2 in 0.005 seconds
+[0m16:12:33.317458 [debug] [ThreadPool]: On list_aiacademy_sovetbekuulu_datamart: ROLLBACK
+[0m16:12:33.318112 [debug] [ThreadPool]: On list_aiacademy_sovetbekuulu_datamart: Close
+[0m16:12:33.322160 [debug] [MainThread]: Using postgres connection "master"
+[0m16:12:33.322525 [debug] [MainThread]: On master: BEGIN
+[0m16:12:33.322730 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:12:33.326843 [debug] [MainThread]: SQL status: BEGIN in 0.004 seconds
+[0m16:12:33.327376 [debug] [MainThread]: Using postgres connection "master"
+[0m16:12:33.327870 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m16:12:33.335752 [debug] [MainThread]: SQL status: SELECT 146 in 0.007 seconds
+[0m16:12:33.338279 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '2f33de7b-d3dc-44ba-8015-5696a13c4a8a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ebc8b0094d0>]}
+[0m16:12:33.338746 [debug] [MainThread]: On master: ROLLBACK
+[0m16:12:33.339128 [debug] [MainThread]: Using postgres connection "master"
+[0m16:12:33.339372 [debug] [MainThread]: On master: BEGIN
+[0m16:12:33.339737 [debug] [MainThread]: SQL status: BEGIN in 0.000 seconds
+[0m16:12:33.339960 [debug] [MainThread]: On master: COMMIT
+[0m16:12:33.340149 [debug] [MainThread]: Using postgres connection "master"
+[0m16:12:33.340325 [debug] [MainThread]: On master: COMMIT
+[0m16:12:33.340576 [debug] [MainThread]: SQL status: COMMIT in 0.000 seconds
+[0m16:12:33.340777 [debug] [MainThread]: On master: Close
+[0m16:12:33.341183 [info ] [MainThread]: Concurrency: 2 threads (target='dev')
+[0m16:12:33.341553 [info ] [MainThread]: 
+[0m16:12:33.343820 [debug] [Thread-1 (]: Began running node model.sovetbekuulu_dbt.company_current
+[0m16:12:33.344280 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_aiacademy_sovetbekuulu_datamart, now model.sovetbekuulu_dbt.company_current)
+[0m16:12:33.344576 [debug] [Thread-1 (]: Began compiling node model.sovetbekuulu_dbt.company_current
+[0m16:12:33.350092 [debug] [Thread-1 (]: Writing injected SQL for node "model.sovetbekuulu_dbt.company_current"
+[0m16:12:33.350967 [debug] [Thread-1 (]: Finished running node model.sovetbekuulu_dbt.company_current
+[0m16:12:33.351625 [debug] [Thread-2 (]: Began running node model.sovetbekuulu_dbt.dm_company_summary
+[0m16:12:33.352035 [info ] [Thread-2 (]: 1 of 1 START sql table model sovetbekuulu_datamart.dm_company_summary .......... [RUN]
+[0m16:12:33.352454 [debug] [Thread-2 (]: Acquiring new postgres connection 'model.sovetbekuulu_dbt.dm_company_summary'
+[0m16:12:33.352712 [debug] [Thread-2 (]: Began compiling node model.sovetbekuulu_dbt.dm_company_summary
+[0m16:12:33.364406 [debug] [Thread-2 (]: Writing injected SQL for node "model.sovetbekuulu_dbt.dm_company_summary"
+[0m16:12:33.364998 [debug] [Thread-2 (]: Began executing node model.sovetbekuulu_dbt.dm_company_summary
+[0m16:12:33.393355 [debug] [Thread-2 (]: Writing runtime sql for node "model.sovetbekuulu_dbt.dm_company_summary"
+[0m16:12:33.394102 [debug] [Thread-2 (]: Using postgres connection "model.sovetbekuulu_dbt.dm_company_summary"
+[0m16:12:33.394442 [debug] [Thread-2 (]: On model.sovetbekuulu_dbt.dm_company_summary: BEGIN
+[0m16:12:33.394711 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m16:12:33.400028 [debug] [Thread-2 (]: SQL status: BEGIN in 0.005 seconds
+[0m16:12:33.400642 [debug] [Thread-2 (]: Using postgres connection "model.sovetbekuulu_dbt.dm_company_summary"
+[0m16:12:33.401156 [debug] [Thread-2 (]: On model.sovetbekuulu_dbt.dm_company_summary: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "model.sovetbekuulu_dbt.dm_company_summary"} */
+
+  
+    
+
+  create  table "aiacademy"."sovetbekuulu_datamart"."dm_company_summary__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+with  __dbt__cte__company_current as (
+
+
+select cik, ticker, name, sic
+from "aiacademy"."sovetbekuulu_dds"."dds_dim_company"
+where is_current
+), c as (
+    select * from __dbt__cte__company_current
+),
+
+filings as (
+    select
+        cik,
+        count(*) as filings_cnt,
+        count(*) filter (where form like '10-K%') as annual_reports_cnt,
+        count(*) filter (where form like '10-Q%') as quarterly_reports_cnt,
+        max(filing_date) as last_filing_date
+    from "aiacademy"."sovetbekuulu_dds"."dds_fact_filing"
+    group by cik
+),
+
+latest as (
+    select distinct on (cik, metric_code)
+        cik, metric_code, value, period_end
+    from "aiacademy"."sovetbekuulu_dds"."dds_fact_financial"
+    where is_latest
+      and (metric_code in ('TOTAL_ASSETS', 'EQUITY', 'CASH')
+           or period_end - period_start between 350 and 380)
+    order by cik, metric_code, period_end desc
+),
+
+fin as (
+    select
+        cik,
+        max(value) filter (where metric_code = 'REVENUE')      as revenue_latest_year,
+        max(value) filter (where metric_code = 'NET_INCOME')   as net_income_latest_year,
+        max(value) filter (where metric_code = 'TOTAL_ASSETS') as total_assets_latest,
+        max(value) filter (where metric_code = 'EQUITY')       as equity_latest,
+        max(value) filter (where metric_code = 'CASH')         as cash_latest
+    from latest
+    group by cik
+)
+
+select
+    c.cik,
+    c.ticker,
+    c.name,
+    c.sic,
+    coalesce(f.filings_cnt, 0)            as filings_cnt,
+    coalesce(f.annual_reports_cnt, 0)     as annual_reports_cnt,
+    coalesce(f.quarterly_reports_cnt, 0)  as quarterly_reports_cnt,
+    f.last_filing_date,
+    x.revenue_latest_year,
+    x.net_income_latest_year,
+    x.total_assets_latest,
+    x.equity_latest,
+    x.cash_latest
+from c
+left join filings f on f.cik = c.cik
+left join fin x on x.cik = c.cik
+  );
+  
+[0m16:12:33.410666 [debug] [Thread-2 (]: SQL status: SELECT 20 in 0.009 seconds
+[0m16:12:33.415721 [debug] [Thread-2 (]: Using postgres connection "model.sovetbekuulu_dbt.dm_company_summary"
+[0m16:12:33.416135 [debug] [Thread-2 (]: On model.sovetbekuulu_dbt.dm_company_summary: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "model.sovetbekuulu_dbt.dm_company_summary"} */
+alter table "aiacademy"."sovetbekuulu_datamart"."dm_company_summary__dbt_tmp" rename to "dm_company_summary"
+[0m16:12:33.416936 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m16:12:33.428651 [debug] [Thread-2 (]: On model.sovetbekuulu_dbt.dm_company_summary: COMMIT
+[0m16:12:33.429048 [debug] [Thread-2 (]: Using postgres connection "model.sovetbekuulu_dbt.dm_company_summary"
+[0m16:12:33.429302 [debug] [Thread-2 (]: On model.sovetbekuulu_dbt.dm_company_summary: COMMIT
+[0m16:12:33.430569 [debug] [Thread-2 (]: SQL status: COMMIT in 0.001 seconds
+[0m16:12:33.437229 [debug] [Thread-2 (]: Applying DROP to: "aiacademy"."sovetbekuulu_datamart"."dm_company_summary__dbt_backup"
+[0m16:12:33.443150 [debug] [Thread-2 (]: Using postgres connection "model.sovetbekuulu_dbt.dm_company_summary"
+[0m16:12:33.443768 [debug] [Thread-2 (]: On model.sovetbekuulu_dbt.dm_company_summary: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "model.sovetbekuulu_dbt.dm_company_summary"} */
+drop table if exists "aiacademy"."sovetbekuulu_datamart"."dm_company_summary__dbt_backup" cascade
+[0m16:12:33.444500 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.000 seconds
+[0m16:12:33.447052 [debug] [Thread-2 (]: On model.sovetbekuulu_dbt.dm_company_summary: Close
+[0m16:12:33.448737 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '2f33de7b-d3dc-44ba-8015-5696a13c4a8a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ebc887c4310>]}
+[0m16:12:33.449575 [info ] [Thread-2 (]: 1 of 1 OK created sql table model sovetbekuulu_datamart.dm_company_summary ..... [[32mSELECT 20[0m in 0.10s]
+[0m16:12:33.450321 [debug] [Thread-2 (]: Finished running node model.sovetbekuulu_dbt.dm_company_summary
+[0m16:12:33.451638 [debug] [MainThread]: Using postgres connection "master"
+[0m16:12:33.452128 [debug] [MainThread]: On master: BEGIN
+[0m16:12:33.452536 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m16:12:33.458060 [debug] [MainThread]: SQL status: BEGIN in 0.005 seconds
+[0m16:12:33.458526 [debug] [MainThread]: On master: COMMIT
+[0m16:12:33.458775 [debug] [MainThread]: Using postgres connection "master"
+[0m16:12:33.458976 [debug] [MainThread]: On master: COMMIT
+[0m16:12:33.459432 [debug] [MainThread]: SQL status: COMMIT in 0.000 seconds
+[0m16:12:33.459927 [debug] [MainThread]: On master: Close
+[0m16:12:33.460606 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m16:12:33.461052 [debug] [MainThread]: Connection 'model.sovetbekuulu_dbt.company_current' was properly closed.
+[0m16:12:33.461373 [debug] [MainThread]: Connection 'model.sovetbekuulu_dbt.dm_company_summary' was properly closed.
+[0m16:12:33.461666 [info ] [MainThread]: 
+[0m16:12:33.462006 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 0.21 seconds (0.21s).
+[0m16:12:33.462696 [debug] [MainThread]: Command end result
+[0m16:12:33.480760 [info ] [MainThread]: 
+[0m16:12:33.481206 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m16:12:33.481522 [info ] [MainThread]: 
+[0m16:12:33.481807 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 TOTAL=1
+[0m16:12:33.482529 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 1.76455, "process_user_time": 2.545568, "process_kernel_time": 0.173902, "process_mem_max_rss": "119508", "process_in_blocks": "4584", "process_out_blocks": "2640"}
+[0m16:12:33.482960 [debug] [MainThread]: Command `dbt run` succeeded at 16:12:33.482883 after 1.77 seconds
+[0m16:12:33.483266 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ebc8a41bd10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ebc8e43e150>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ebc8e4eebd0>]}
+[0m16:12:33.483571 [debug] [MainThread]: Flushing usage events
+[0m16:12:35.962036 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76dcfd992e90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76dcfd9688d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76dcfd9a5ad0>]}
+
+
+============================== 16:12:35.964102 | c628427d-f935-4a90-82b7-08843b0bbe67 ==============================
+[0m16:12:35.964102 [info ] [MainThread]: Running with dbt=1.8.8
+[0m16:12:35.964503 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'fail_fast': 'False', 'debug': 'False', 'log_path': '/home/jovyan/work/dags/dag/sovetbekuulu/dbt/logs', 'profiles_dir': '.', 'version_check': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'introspect': 'True', 'log_format': 'default', 'static_parser': 'True', 'target_path': 'None', 'invocation_command': 'dbt test --profiles-dir .', 'send_anonymous_usage_stats': 'True'}
+[0m16:12:36.060735 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'c628427d-f935-4a90-82b7-08843b0bbe67', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76dcfd8a7a90>]}
+[0m16:12:36.093621 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'c628427d-f935-4a90-82b7-08843b0bbe67', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76dcff479b90>]}
+[0m16:12:36.094375 [info ] [MainThread]: Registered adapter: postgres=1.9.1
+[0m16:12:36.101867 [debug] [MainThread]: checksum: ec53e341a936509427e16df1c646386a84befec52c1957e3f4359fbc36fc93f5, vars: {}, profile: , target: , version: 1.8.8
+[0m16:12:36.200125 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m16:12:36.200507 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m16:12:36.228295 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'c628427d-f935-4a90-82b7-08843b0bbe67', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76dcfd99f9d0>]}
+[0m16:12:36.297702 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'c628427d-f935-4a90-82b7-08843b0bbe67', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76dcfbf71450>]}
+[0m16:12:36.298154 [info ] [MainThread]: Found 2 models, 8 data tests, 3 sources, 424 macros
+[0m16:12:36.298432 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'c628427d-f935-4a90-82b7-08843b0bbe67', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76dcfcb37750>]}
+[0m16:12:36.299949 [info ] [MainThread]: 
+[0m16:12:36.300445 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m16:12:36.301391 [debug] [ThreadPool]: Acquiring new postgres connection 'list_aiacademy_sovetbekuulu_datamart'
+[0m16:12:36.325210 [debug] [ThreadPool]: Using postgres connection "list_aiacademy_sovetbekuulu_datamart"
+[0m16:12:36.325638 [debug] [ThreadPool]: On list_aiacademy_sovetbekuulu_datamart: BEGIN
+[0m16:12:36.325864 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:12:36.330425 [debug] [ThreadPool]: SQL status: BEGIN in 0.004 seconds
+[0m16:12:36.330817 [debug] [ThreadPool]: Using postgres connection "list_aiacademy_sovetbekuulu_datamart"
+[0m16:12:36.331068 [debug] [ThreadPool]: On list_aiacademy_sovetbekuulu_datamart: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "connection_name": "list_aiacademy_sovetbekuulu_datamart"} */
+select
+      'aiacademy' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'sovetbekuulu_datamart'
+    union all
+    select
+      'aiacademy' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'sovetbekuulu_datamart'
+    union all
+    select
+      'aiacademy' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'sovetbekuulu_datamart'
+  
+[0m16:12:36.335302 [debug] [ThreadPool]: SQL status: SELECT 3 in 0.004 seconds
+[0m16:12:36.336457 [debug] [ThreadPool]: On list_aiacademy_sovetbekuulu_datamart: ROLLBACK
+[0m16:12:36.336844 [debug] [ThreadPool]: On list_aiacademy_sovetbekuulu_datamart: Close
+[0m16:12:36.342302 [debug] [MainThread]: Using postgres connection "master"
+[0m16:12:36.342726 [debug] [MainThread]: On master: BEGIN
+[0m16:12:36.342932 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:12:36.346922 [debug] [MainThread]: SQL status: BEGIN in 0.004 seconds
+[0m16:12:36.347243 [debug] [MainThread]: Using postgres connection "master"
+[0m16:12:36.347498 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m16:12:36.352719 [debug] [MainThread]: SQL status: SELECT 146 in 0.005 seconds
+[0m16:12:36.354935 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'c628427d-f935-4a90-82b7-08843b0bbe67', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76dcfb7f0850>]}
+[0m16:12:36.355315 [debug] [MainThread]: On master: ROLLBACK
+[0m16:12:36.355658 [debug] [MainThread]: Using postgres connection "master"
+[0m16:12:36.355863 [debug] [MainThread]: On master: BEGIN
+[0m16:12:36.356134 [debug] [MainThread]: SQL status: BEGIN in 0.000 seconds
+[0m16:12:36.356326 [debug] [MainThread]: On master: COMMIT
+[0m16:12:36.356510 [debug] [MainThread]: Using postgres connection "master"
+[0m16:12:36.356680 [debug] [MainThread]: On master: COMMIT
+[0m16:12:36.356890 [debug] [MainThread]: SQL status: COMMIT in 0.000 seconds
+[0m16:12:36.357079 [debug] [MainThread]: On master: Close
+[0m16:12:36.357418 [info ] [MainThread]: Concurrency: 2 threads (target='dev')
+[0m16:12:36.357676 [info ] [MainThread]: 
+[0m16:12:36.359701 [debug] [Thread-1 (]: Began running node test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075
+[0m16:12:36.360204 [debug] [Thread-2 (]: Began running node test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380
+[0m16:12:36.360683 [info ] [Thread-1 (]: 1 of 8 START test not_null_dm_company_summary_cik .............................. [RUN]
+[0m16:12:36.361004 [info ] [Thread-2 (]: 2 of 8 START test not_null_dm_company_summary_filings_cnt ...................... [RUN]
+[0m16:12:36.361491 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_aiacademy_sovetbekuulu_datamart, now test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075)
+[0m16:12:36.362011 [debug] [Thread-2 (]: Acquiring new postgres connection 'test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380'
+[0m16:12:36.362395 [debug] [Thread-1 (]: Began compiling node test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075
+[0m16:12:36.362723 [debug] [Thread-2 (]: Began compiling node test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380
+[0m16:12:36.373455 [debug] [Thread-1 (]: Writing injected SQL for node "test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075"
+[0m16:12:36.377513 [debug] [Thread-2 (]: Writing injected SQL for node "test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380"
+[0m16:12:36.378260 [debug] [Thread-1 (]: Began executing node test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075
+[0m16:12:36.383783 [debug] [Thread-2 (]: Began executing node test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380
+[0m16:12:36.387855 [debug] [Thread-1 (]: Writing runtime sql for node "test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075"
+[0m16:12:36.390307 [debug] [Thread-2 (]: Writing runtime sql for node "test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380"
+[0m16:12:36.390952 [debug] [Thread-1 (]: Using postgres connection "test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075"
+[0m16:12:36.391210 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075: BEGIN
+[0m16:12:36.391456 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:12:36.391883 [debug] [Thread-2 (]: Using postgres connection "test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380"
+[0m16:12:36.392145 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380: BEGIN
+[0m16:12:36.392355 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m16:12:36.395839 [debug] [Thread-2 (]: SQL status: BEGIN in 0.003 seconds
+[0m16:12:36.396272 [debug] [Thread-1 (]: SQL status: BEGIN in 0.005 seconds
+[0m16:12:36.396645 [debug] [Thread-2 (]: Using postgres connection "test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380"
+[0m16:12:36.396920 [debug] [Thread-1 (]: Using postgres connection "test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075"
+[0m16:12:36.397185 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select filings_cnt
+from "aiacademy"."sovetbekuulu_datamart"."dm_company_summary"
+where filings_cnt is null
+
+
+
+      
+    ) dbt_internal_test
+[0m16:12:36.397451 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select cik
+from "aiacademy"."sovetbekuulu_datamart"."dm_company_summary"
+where cik is null
+
+
+
+      
+    ) dbt_internal_test
+[0m16:12:36.398256 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.001 seconds
+[0m16:12:36.398483 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.001 seconds
+[0m16:12:36.401282 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075: ROLLBACK
+[0m16:12:36.402350 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380: ROLLBACK
+[0m16:12:36.402723 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075: Close
+[0m16:12:36.403031 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380: Close
+[0m16:12:36.403820 [info ] [Thread-1 (]: 1 of 8 PASS not_null_dm_company_summary_cik .................................... [[32mPASS[0m in 0.04s]
+[0m16:12:36.404552 [info ] [Thread-2 (]: 2 of 8 PASS not_null_dm_company_summary_filings_cnt ............................ [[32mPASS[0m in 0.04s]
+[0m16:12:36.405304 [debug] [Thread-1 (]: Finished running node test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075
+[0m16:12:36.405903 [debug] [Thread-2 (]: Finished running node test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380
+[0m16:12:36.406332 [debug] [Thread-1 (]: Began running node test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86
+[0m16:12:36.406829 [debug] [Thread-2 (]: Began running node test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d
+[0m16:12:36.407226 [info ] [Thread-1 (]: 3 of 8 START test not_null_dm_company_summary_ticker ........................... [RUN]
+[0m16:12:36.407641 [info ] [Thread-2 (]: 4 of 8 START test relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_  [RUN]
+[0m16:12:36.408189 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075, now test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86)
+[0m16:12:36.408673 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380, now test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d)
+[0m16:12:36.408976 [debug] [Thread-1 (]: Began compiling node test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86
+[0m16:12:36.409253 [debug] [Thread-2 (]: Began compiling node test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d
+[0m16:12:36.412247 [debug] [Thread-1 (]: Writing injected SQL for node "test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86"
+[0m16:12:36.417722 [debug] [Thread-2 (]: Writing injected SQL for node "test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d"
+[0m16:12:36.418402 [debug] [Thread-1 (]: Began executing node test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86
+[0m16:12:36.418776 [debug] [Thread-2 (]: Began executing node test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d
+[0m16:12:36.421071 [debug] [Thread-1 (]: Writing runtime sql for node "test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86"
+[0m16:12:36.422753 [debug] [Thread-2 (]: Writing runtime sql for node "test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d"
+[0m16:12:36.423430 [debug] [Thread-1 (]: Using postgres connection "test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86"
+[0m16:12:36.423825 [debug] [Thread-2 (]: Using postgres connection "test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d"
+[0m16:12:36.424155 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86: BEGIN
+[0m16:12:36.424514 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d: BEGIN
+[0m16:12:36.424825 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:12:36.425153 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:12:36.429528 [debug] [Thread-1 (]: SQL status: BEGIN in 0.005 seconds
+[0m16:12:36.429976 [debug] [Thread-1 (]: Using postgres connection "test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86"
+[0m16:12:36.430328 [debug] [Thread-2 (]: SQL status: BEGIN in 0.005 seconds
+[0m16:12:36.430708 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select ticker
+from "aiacademy"."sovetbekuulu_datamart"."dm_company_summary"
+where ticker is null
+
+
+
+      
+    ) dbt_internal_test
+[0m16:12:36.431055 [debug] [Thread-2 (]: Using postgres connection "test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d"
+[0m16:12:36.431533 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+with child as (
+    select cik as from_field
+    from "aiacademy"."sovetbekuulu_datamart"."dm_company_summary"
+    where cik is not null
+),
+
+parent as (
+    select cik as to_field
+    from "aiacademy"."sovetbekuulu_dds"."dds_dim_company"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+      
+    ) dbt_internal_test
+[0m16:12:36.431942 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.001 seconds
+[0m16:12:36.433015 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86: ROLLBACK
+[0m16:12:36.433348 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.001 seconds
+[0m16:12:36.434659 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d: ROLLBACK
+[0m16:12:36.434920 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86: Close
+[0m16:12:36.435250 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d: Close
+[0m16:12:36.435673 [info ] [Thread-1 (]: 3 of 8 PASS not_null_dm_company_summary_ticker ................................. [[32mPASS[0m in 0.03s]
+[0m16:12:36.436213 [info ] [Thread-2 (]: 4 of 8 PASS relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_  [[32mPASS[0m in 0.03s]
+[0m16:12:36.436862 [debug] [Thread-1 (]: Finished running node test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86
+[0m16:12:36.437336 [debug] [Thread-2 (]: Finished running node test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d
+[0m16:12:36.437782 [debug] [Thread-1 (]: Began running node test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb
+[0m16:12:36.438251 [debug] [Thread-2 (]: Began running node test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84
+[0m16:12:36.438619 [info ] [Thread-1 (]: 5 of 8 START test source_not_null_dds_dds_dim_company_cik ...................... [RUN]
+[0m16:12:36.439003 [info ] [Thread-2 (]: 6 of 8 START test source_not_null_dds_dds_fact_filing_accession_number ......... [RUN]
+[0m16:12:36.439453 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86, now test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb)
+[0m16:12:36.439771 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d, now test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84)
+[0m16:12:36.440045 [debug] [Thread-1 (]: Began compiling node test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb
+[0m16:12:36.440290 [debug] [Thread-2 (]: Began compiling node test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84
+[0m16:12:36.444228 [debug] [Thread-1 (]: Writing injected SQL for node "test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb"
+[0m16:12:36.446902 [debug] [Thread-2 (]: Writing injected SQL for node "test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84"
+[0m16:12:36.447509 [debug] [Thread-1 (]: Began executing node test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb
+[0m16:12:36.447877 [debug] [Thread-2 (]: Began executing node test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84
+[0m16:12:36.449990 [debug] [Thread-1 (]: Writing runtime sql for node "test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb"
+[0m16:12:36.451515 [debug] [Thread-2 (]: Writing runtime sql for node "test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84"
+[0m16:12:36.452104 [debug] [Thread-1 (]: Using postgres connection "test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb"
+[0m16:12:36.452482 [debug] [Thread-2 (]: Using postgres connection "test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84"
+[0m16:12:36.452805 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb: BEGIN
+[0m16:12:36.453144 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84: BEGIN
+[0m16:12:36.453461 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:12:36.453799 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:12:36.458822 [debug] [Thread-1 (]: SQL status: BEGIN in 0.005 seconds
+[0m16:12:36.459195 [debug] [Thread-2 (]: SQL status: BEGIN in 0.005 seconds
+[0m16:12:36.459504 [debug] [Thread-1 (]: Using postgres connection "test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb"
+[0m16:12:36.459771 [debug] [Thread-2 (]: Using postgres connection "test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84"
+[0m16:12:36.460057 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select cik
+from "aiacademy"."sovetbekuulu_dds"."dds_dim_company"
+where cik is null
+
+
+
+      
+    ) dbt_internal_test
+[0m16:12:36.460433 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select accession_number
+from "aiacademy"."sovetbekuulu_dds"."dds_fact_filing"
+where accession_number is null
+
+
+
+      
+    ) dbt_internal_test
+[0m16:12:36.461579 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.001 seconds
+[0m16:12:36.462657 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb: ROLLBACK
+[0m16:12:36.463023 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.002 seconds
+[0m16:12:36.464637 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84: ROLLBACK
+[0m16:12:36.465103 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb: Close
+[0m16:12:36.466305 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84: Close
+[0m16:12:36.465995 [info ] [Thread-1 (]: 5 of 8 PASS source_not_null_dds_dds_dim_company_cik ............................ [[32mPASS[0m in 0.03s]
+[0m16:12:36.467415 [debug] [Thread-1 (]: Finished running node test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb
+[0m16:12:36.466883 [info ] [Thread-2 (]: 6 of 8 PASS source_not_null_dds_dds_fact_filing_accession_number ............... [[32mPASS[0m in 0.03s]
+[0m16:12:36.468054 [debug] [Thread-1 (]: Began running node test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885
+[0m16:12:36.468596 [debug] [Thread-2 (]: Finished running node test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84
+[0m16:12:36.468950 [info ] [Thread-1 (]: 7 of 8 START test source_unique_dds_dds_fact_filing_accession_number ........... [RUN]
+[0m16:12:36.469382 [debug] [Thread-2 (]: Began running node test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1
+[0m16:12:36.469895 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb, now test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885)
+[0m16:12:36.470272 [info ] [Thread-2 (]: 8 of 8 START test unique_dm_company_summary_cik ................................ [RUN]
+[0m16:12:36.470643 [debug] [Thread-1 (]: Began compiling node test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885
+[0m16:12:36.471050 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84, now test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1)
+[0m16:12:36.475940 [debug] [Thread-1 (]: Writing injected SQL for node "test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885"
+[0m16:12:36.476358 [debug] [Thread-2 (]: Began compiling node test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1
+[0m16:12:36.479235 [debug] [Thread-2 (]: Writing injected SQL for node "test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1"
+[0m16:12:36.479647 [debug] [Thread-1 (]: Began executing node test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885
+[0m16:12:36.481238 [debug] [Thread-1 (]: Writing runtime sql for node "test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885"
+[0m16:12:36.481629 [debug] [Thread-2 (]: Began executing node test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1
+[0m16:12:36.483193 [debug] [Thread-2 (]: Writing runtime sql for node "test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1"
+[0m16:12:36.483546 [debug] [Thread-1 (]: Using postgres connection "test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885"
+[0m16:12:36.483838 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885: BEGIN
+[0m16:12:36.484060 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:12:36.484417 [debug] [Thread-2 (]: Using postgres connection "test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1"
+[0m16:12:36.484676 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1: BEGIN
+[0m16:12:36.484894 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:12:36.488972 [debug] [Thread-2 (]: SQL status: BEGIN in 0.004 seconds
+[0m16:12:36.489426 [debug] [Thread-1 (]: SQL status: BEGIN in 0.005 seconds
+[0m16:12:36.489820 [debug] [Thread-2 (]: Using postgres connection "test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1"
+[0m16:12:36.490157 [debug] [Thread-1 (]: Using postgres connection "test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885"
+[0m16:12:36.490510 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    cik as unique_field,
+    count(*) as n_records
+
+from "aiacademy"."sovetbekuulu_datamart"."dm_company_summary"
+where cik is not null
+group by cik
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m16:12:36.490868 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    accession_number as unique_field,
+    count(*) as n_records
+
+from "aiacademy"."sovetbekuulu_dds"."dds_fact_filing"
+where accession_number is not null
+group by accession_number
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m16:12:36.492373 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.001 seconds
+[0m16:12:36.493931 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1: ROLLBACK
+[0m16:12:36.494247 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.003 seconds
+[0m16:12:36.495529 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885: ROLLBACK
+[0m16:12:36.495756 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1: Close
+[0m16:12:36.496482 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885: Close
+[0m16:12:36.496214 [info ] [Thread-2 (]: 8 of 8 PASS unique_dm_company_summary_cik ...................................... [[32mPASS[0m in 0.03s]
+[0m16:12:36.497142 [debug] [Thread-2 (]: Finished running node test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1
+[0m16:12:36.497734 [info ] [Thread-1 (]: 7 of 8 PASS source_unique_dds_dds_fact_filing_accession_number ................. [[32mPASS[0m in 0.03s]
+[0m16:12:36.498630 [debug] [Thread-1 (]: Finished running node test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885
+[0m16:12:36.499928 [debug] [MainThread]: Using postgres connection "master"
+[0m16:12:36.500331 [debug] [MainThread]: On master: BEGIN
+[0m16:12:36.500700 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m16:12:36.505707 [debug] [MainThread]: SQL status: BEGIN in 0.005 seconds
+[0m16:12:36.506254 [debug] [MainThread]: On master: COMMIT
+[0m16:12:36.506653 [debug] [MainThread]: Using postgres connection "master"
+[0m16:12:36.507010 [debug] [MainThread]: On master: COMMIT
+[0m16:12:36.507467 [debug] [MainThread]: SQL status: COMMIT in 0.000 seconds
+[0m16:12:36.507830 [debug] [MainThread]: On master: Close
+[0m16:12:36.508346 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m16:12:36.508703 [debug] [MainThread]: Connection 'test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885' was properly closed.
+[0m16:12:36.509023 [debug] [MainThread]: Connection 'test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1' was properly closed.
+[0m16:12:36.509476 [info ] [MainThread]: 
+[0m16:12:36.509911 [info ] [MainThread]: Finished running 8 data tests in 0 hours 0 minutes and 0.21 seconds (0.21s).
+[0m16:12:36.511659 [debug] [MainThread]: Command end result
+[0m16:12:36.583968 [info ] [MainThread]: 
+[0m16:12:36.584395 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m16:12:36.584644 [info ] [MainThread]: 
+[0m16:12:36.584863 [info ] [MainThread]: Done. PASS=8 WARN=0 ERROR=0 SKIP=0 TOTAL=8
+[0m16:12:36.585518 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 0.6524128, "process_user_time": 1.342201, "process_kernel_time": 0.094224, "process_mem_max_rss": "117060", "process_in_blocks": "1224", "process_out_blocks": "1952"}
+[0m16:12:36.585951 [debug] [MainThread]: Command `dbt test` succeeded at 16:12:36.585877 after 0.65 seconds
+[0m16:12:36.586243 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76dd01812190>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76dd01961bd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76dd01962650>]}
+[0m16:12:36.586545 [debug] [MainThread]: Flushing usage events
+[0m09:18:49.916113 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x72025015d910>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x720250318a90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x720250157fd0>]}
+
+
+============================== 09:18:49.919324 | a600bb30-8e92-430a-bbcc-4d078bf942c0 ==============================
+[0m09:18:49.919324 [info ] [MainThread]: Running with dbt=1.8.8
+[0m09:18:49.919781 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'debug': 'False', 'version_check': 'True', 'log_path': '/home/jovyan/work/dags/dag/sovetbekuulu/dbt/logs', 'profiles_dir': '.', 'fail_fast': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'False', 'quiet': 'False', 'no_print': 'None', 'log_format': 'default', 'static_parser': 'True', 'introspect': 'True', 'invocation_command': 'dbt run --profiles-dir .', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'send_anonymous_usage_stats': 'True'}
+[0m09:18:50.134705 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'a600bb30-8e92-430a-bbcc-4d078bf942c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x72024f552a50>]}
+[0m09:18:50.182096 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'a600bb30-8e92-430a-bbcc-4d078bf942c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x720251e09c50>]}
+[0m09:18:50.183445 [info ] [MainThread]: Registered adapter: postgres=1.9.1
+[0m09:18:50.195919 [debug] [MainThread]: checksum: ec53e341a936509427e16df1c646386a84befec52c1957e3f4359fbc36fc93f5, vars: {}, profile: , target: , version: 1.8.8
+[0m09:18:50.341795 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m09:18:50.342312 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m09:18:50.372555 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'a600bb30-8e92-430a-bbcc-4d078bf942c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x72024ed52350>]}
+[0m09:18:50.466002 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'a600bb30-8e92-430a-bbcc-4d078bf942c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x72024e9e0490>]}
+[0m09:18:50.466607 [info ] [MainThread]: Found 2 models, 8 data tests, 3 sources, 424 macros
+[0m09:18:50.466989 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'a600bb30-8e92-430a-bbcc-4d078bf942c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x72024e996810>]}
+[0m09:18:50.468688 [info ] [MainThread]: 
+[0m09:18:50.469326 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m09:18:50.470272 [debug] [ThreadPool]: Acquiring new postgres connection 'list_aiacademy'
+[0m09:18:50.501688 [debug] [ThreadPool]: Using postgres connection "list_aiacademy"
+[0m09:18:50.502111 [debug] [ThreadPool]: On list_aiacademy: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "connection_name": "list_aiacademy"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m09:18:50.502466 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m09:18:50.509528 [debug] [ThreadPool]: SQL status: SELECT 362 in 0.007 seconds
+[0m09:18:50.511791 [debug] [ThreadPool]: On list_aiacademy: Close
+[0m09:18:50.513201 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_aiacademy, now list_aiacademy_sovetbekuulu_datamart)
+[0m09:18:50.517390 [debug] [ThreadPool]: Using postgres connection "list_aiacademy_sovetbekuulu_datamart"
+[0m09:18:50.517764 [debug] [ThreadPool]: On list_aiacademy_sovetbekuulu_datamart: BEGIN
+[0m09:18:50.517989 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m09:18:50.522795 [debug] [ThreadPool]: SQL status: BEGIN in 0.005 seconds
+[0m09:18:50.523435 [debug] [ThreadPool]: Using postgres connection "list_aiacademy_sovetbekuulu_datamart"
+[0m09:18:50.523835 [debug] [ThreadPool]: On list_aiacademy_sovetbekuulu_datamart: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "connection_name": "list_aiacademy_sovetbekuulu_datamart"} */
+select
+      'aiacademy' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'sovetbekuulu_datamart'
+    union all
+    select
+      'aiacademy' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'sovetbekuulu_datamart'
+    union all
+    select
+      'aiacademy' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'sovetbekuulu_datamart'
+  
+[0m09:18:50.529629 [debug] [ThreadPool]: SQL status: SELECT 5 in 0.005 seconds
+[0m09:18:50.530807 [debug] [ThreadPool]: On list_aiacademy_sovetbekuulu_datamart: ROLLBACK
+[0m09:18:50.531220 [debug] [ThreadPool]: On list_aiacademy_sovetbekuulu_datamart: Close
+[0m09:18:50.534689 [debug] [MainThread]: Using postgres connection "master"
+[0m09:18:50.535003 [debug] [MainThread]: On master: BEGIN
+[0m09:18:50.535210 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m09:18:50.540059 [debug] [MainThread]: SQL status: BEGIN in 0.005 seconds
+[0m09:18:50.540550 [debug] [MainThread]: Using postgres connection "master"
+[0m09:18:50.540951 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m09:18:50.548665 [debug] [MainThread]: SQL status: SELECT 146 in 0.007 seconds
+[0m09:18:50.551086 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'a600bb30-8e92-430a-bbcc-4d078bf942c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x72024d494910>]}
+[0m09:18:50.551547 [debug] [MainThread]: On master: ROLLBACK
+[0m09:18:50.552053 [debug] [MainThread]: Using postgres connection "master"
+[0m09:18:50.552463 [debug] [MainThread]: On master: BEGIN
+[0m09:18:50.552915 [debug] [MainThread]: SQL status: BEGIN in 0.000 seconds
+[0m09:18:50.553265 [debug] [MainThread]: On master: COMMIT
+[0m09:18:50.553500 [debug] [MainThread]: Using postgres connection "master"
+[0m09:18:50.553703 [debug] [MainThread]: On master: COMMIT
+[0m09:18:50.553946 [debug] [MainThread]: SQL status: COMMIT in 0.000 seconds
+[0m09:18:50.554147 [debug] [MainThread]: On master: Close
+[0m09:18:50.554522 [info ] [MainThread]: Concurrency: 2 threads (target='dev')
+[0m09:18:50.554781 [info ] [MainThread]: 
+[0m09:18:50.556957 [debug] [Thread-1 (]: Began running node model.sovetbekuulu_dbt.company_current
+[0m09:18:50.557390 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_aiacademy_sovetbekuulu_datamart, now model.sovetbekuulu_dbt.company_current)
+[0m09:18:50.557677 [debug] [Thread-1 (]: Began compiling node model.sovetbekuulu_dbt.company_current
+[0m09:18:50.563023 [debug] [Thread-1 (]: Writing injected SQL for node "model.sovetbekuulu_dbt.company_current"
+[0m09:18:50.563886 [debug] [Thread-1 (]: Finished running node model.sovetbekuulu_dbt.company_current
+[0m09:18:50.564705 [debug] [Thread-2 (]: Began running node model.sovetbekuulu_dbt.dm_company_summary
+[0m09:18:50.565525 [info ] [Thread-2 (]: 1 of 1 START sql table model sovetbekuulu_datamart.dm_company_summary .......... [RUN]
+[0m09:18:50.566235 [debug] [Thread-2 (]: Acquiring new postgres connection 'model.sovetbekuulu_dbt.dm_company_summary'
+[0m09:18:50.566714 [debug] [Thread-2 (]: Began compiling node model.sovetbekuulu_dbt.dm_company_summary
+[0m09:18:50.585721 [debug] [Thread-2 (]: Writing injected SQL for node "model.sovetbekuulu_dbt.dm_company_summary"
+[0m09:18:50.586597 [debug] [Thread-2 (]: Began executing node model.sovetbekuulu_dbt.dm_company_summary
+[0m09:18:50.617915 [debug] [Thread-2 (]: Writing runtime sql for node "model.sovetbekuulu_dbt.dm_company_summary"
+[0m09:18:50.618607 [debug] [Thread-2 (]: Using postgres connection "model.sovetbekuulu_dbt.dm_company_summary"
+[0m09:18:50.618924 [debug] [Thread-2 (]: On model.sovetbekuulu_dbt.dm_company_summary: BEGIN
+[0m09:18:50.619169 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m09:18:50.624508 [debug] [Thread-2 (]: SQL status: BEGIN in 0.005 seconds
+[0m09:18:50.624904 [debug] [Thread-2 (]: Using postgres connection "model.sovetbekuulu_dbt.dm_company_summary"
+[0m09:18:50.625203 [debug] [Thread-2 (]: On model.sovetbekuulu_dbt.dm_company_summary: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "model.sovetbekuulu_dbt.dm_company_summary"} */
+
+  
+    
+
+  create  table "aiacademy"."sovetbekuulu_datamart"."dm_company_summary__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+with  __dbt__cte__company_current as (
+
+
+select cik, ticker, name, sic
+from "aiacademy"."sovetbekuulu_dds"."dds_dim_company"
+where is_current
+), c as (
+    select * from __dbt__cte__company_current
+),
+
+filings as (
+    select
+        cik,
+        count(*) as filings_cnt,
+        count(*) filter (where form like '10-K%') as annual_reports_cnt,
+        count(*) filter (where form like '10-Q%') as quarterly_reports_cnt,
+        max(filing_date) as last_filing_date
+    from "aiacademy"."sovetbekuulu_dds"."dds_fact_filing"
+    group by cik
+),
+
+latest as (
+    select distinct on (cik, metric_code)
+        cik, metric_code, value, period_end
+    from "aiacademy"."sovetbekuulu_dds"."dds_fact_financial"
+    where is_latest
+      and (metric_code in ('TOTAL_ASSETS', 'EQUITY', 'CASH')
+           or period_end - period_start between 350 and 380)
+    order by cik, metric_code, period_end desc
+),
+
+fin as (
+    select
+        cik,
+        max(value) filter (where metric_code = 'REVENUE')      as revenue_latest_year,
+        max(value) filter (where metric_code = 'NET_INCOME')   as net_income_latest_year,
+        max(value) filter (where metric_code = 'TOTAL_ASSETS') as total_assets_latest,
+        max(value) filter (where metric_code = 'EQUITY')       as equity_latest,
+        max(value) filter (where metric_code = 'CASH')         as cash_latest
+    from latest
+    group by cik
+)
+
+select
+    c.cik,
+    c.ticker,
+    c.name,
+    c.sic,
+    coalesce(f.filings_cnt, 0)            as filings_cnt,
+    coalesce(f.annual_reports_cnt, 0)     as annual_reports_cnt,
+    coalesce(f.quarterly_reports_cnt, 0)  as quarterly_reports_cnt,
+    f.last_filing_date,
+    x.revenue_latest_year,
+    x.net_income_latest_year,
+    x.total_assets_latest,
+    x.equity_latest,
+    x.cash_latest
+from c
+left join filings f on f.cik = c.cik
+left join fin x on x.cik = c.cik
+  );
+  
+[0m09:18:50.664890 [debug] [Thread-2 (]: SQL status: SELECT 157 in 0.039 seconds
+[0m09:18:50.669691 [debug] [Thread-2 (]: Using postgres connection "model.sovetbekuulu_dbt.dm_company_summary"
+[0m09:18:50.670067 [debug] [Thread-2 (]: On model.sovetbekuulu_dbt.dm_company_summary: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "model.sovetbekuulu_dbt.dm_company_summary"} */
+alter table "aiacademy"."sovetbekuulu_datamart"."dm_company_summary" rename to "dm_company_summary__dbt_backup"
+[0m09:18:50.671498 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m09:18:50.673671 [debug] [Thread-2 (]: Using postgres connection "model.sovetbekuulu_dbt.dm_company_summary"
+[0m09:18:50.673954 [debug] [Thread-2 (]: On model.sovetbekuulu_dbt.dm_company_summary: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "model.sovetbekuulu_dbt.dm_company_summary"} */
+alter table "aiacademy"."sovetbekuulu_datamart"."dm_company_summary__dbt_tmp" rename to "dm_company_summary"
+[0m09:18:50.674492 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m09:18:50.687355 [debug] [Thread-2 (]: On model.sovetbekuulu_dbt.dm_company_summary: COMMIT
+[0m09:18:50.687808 [debug] [Thread-2 (]: Using postgres connection "model.sovetbekuulu_dbt.dm_company_summary"
+[0m09:18:50.688057 [debug] [Thread-2 (]: On model.sovetbekuulu_dbt.dm_company_summary: COMMIT
+[0m09:18:50.689207 [debug] [Thread-2 (]: SQL status: COMMIT in 0.001 seconds
+[0m09:18:50.694159 [debug] [Thread-2 (]: Applying DROP to: "aiacademy"."sovetbekuulu_datamart"."dm_company_summary__dbt_backup"
+[0m09:18:50.698080 [debug] [Thread-2 (]: Using postgres connection "model.sovetbekuulu_dbt.dm_company_summary"
+[0m09:18:50.698472 [debug] [Thread-2 (]: On model.sovetbekuulu_dbt.dm_company_summary: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "model.sovetbekuulu_dbt.dm_company_summary"} */
+drop table if exists "aiacademy"."sovetbekuulu_datamart"."dm_company_summary__dbt_backup" cascade
+[0m09:18:50.700428 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.002 seconds
+[0m09:18:50.703190 [debug] [Thread-2 (]: On model.sovetbekuulu_dbt.dm_company_summary: Close
+[0m09:18:50.705008 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'a600bb30-8e92-430a-bbcc-4d078bf942c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x72024c351950>]}
+[0m09:18:50.705993 [info ] [Thread-2 (]: 1 of 1 OK created sql table model sovetbekuulu_datamart.dm_company_summary ..... [[32mSELECT 157[0m in 0.14s]
+[0m09:18:50.706778 [debug] [Thread-2 (]: Finished running node model.sovetbekuulu_dbt.dm_company_summary
+[0m09:18:50.708285 [debug] [MainThread]: Using postgres connection "master"
+[0m09:18:50.708806 [debug] [MainThread]: On master: BEGIN
+[0m09:18:50.709206 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m09:18:50.714798 [debug] [MainThread]: SQL status: BEGIN in 0.005 seconds
+[0m09:18:50.715418 [debug] [MainThread]: On master: COMMIT
+[0m09:18:50.715851 [debug] [MainThread]: Using postgres connection "master"
+[0m09:18:50.716090 [debug] [MainThread]: On master: COMMIT
+[0m09:18:50.716478 [debug] [MainThread]: SQL status: COMMIT in 0.000 seconds
+[0m09:18:50.716758 [debug] [MainThread]: On master: Close
+[0m09:18:50.717170 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m09:18:50.717510 [debug] [MainThread]: Connection 'model.sovetbekuulu_dbt.company_current' was properly closed.
+[0m09:18:50.717761 [debug] [MainThread]: Connection 'model.sovetbekuulu_dbt.dm_company_summary' was properly closed.
+[0m09:18:50.718061 [info ] [MainThread]: 
+[0m09:18:50.718360 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 0.25 seconds (0.25s).
+[0m09:18:50.718940 [debug] [MainThread]: Command end result
+[0m09:18:50.737512 [info ] [MainThread]: 
+[0m09:18:50.737953 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m09:18:50.738191 [info ] [MainThread]: 
+[0m09:18:50.738417 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 TOTAL=1
+[0m09:18:50.739060 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 0.8553546, "process_user_time": 1.70977, "process_kernel_time": 0.205414, "process_mem_max_rss": "115292", "process_in_blocks": "37128", "process_out_blocks": "1816"}
+[0m09:18:50.739497 [debug] [MainThread]: Command `dbt run` succeeded at 09:18:50.739423 after 0.86 seconds
+[0m09:18:50.739807 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x720250157fd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x720250146190>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x72025418e2d0>]}
+[0m09:18:50.740079 [debug] [MainThread]: Flushing usage events
+[0m09:18:52.719266 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x790d95274c10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x790d955e9990>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x790d952750d0>]}
+
+
+============================== 09:18:52.721600 | 559301f5-22cb-4e86-ab89-5341f95da33f ==============================
+[0m09:18:52.721600 [info ] [MainThread]: Running with dbt=1.8.8
+[0m09:18:52.722014 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '.', 'fail_fast': 'False', 'version_check': 'True', 'log_path': '/home/jovyan/work/dags/dag/sovetbekuulu/dbt/logs', 'debug': 'False', 'warn_error': 'None', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'None', 'log_format': 'default', 'static_parser': 'True', 'invocation_command': 'dbt test --profiles-dir .', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'target_path': 'None', 'introspect': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m09:18:52.829858 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '559301f5-22cb-4e86-ab89-5341f95da33f', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x790d94ced8d0>]}
+[0m09:18:52.863201 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '559301f5-22cb-4e86-ab89-5341f95da33f', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x790d96f21d50>]}
+[0m09:18:52.863968 [info ] [MainThread]: Registered adapter: postgres=1.9.1
+[0m09:18:52.871539 [debug] [MainThread]: checksum: ec53e341a936509427e16df1c646386a84befec52c1957e3f4359fbc36fc93f5, vars: {}, profile: , target: , version: 1.8.8
+[0m09:18:52.967128 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m09:18:52.967508 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m09:18:52.995371 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '559301f5-22cb-4e86-ab89-5341f95da33f', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x790d94d1c2d0>]}
+[0m09:18:53.077966 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '559301f5-22cb-4e86-ab89-5341f95da33f', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x790d93db5310>]}
+[0m09:18:53.078444 [info ] [MainThread]: Found 2 models, 8 data tests, 3 sources, 424 macros
+[0m09:18:53.078726 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '559301f5-22cb-4e86-ab89-5341f95da33f', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x790d94949dd0>]}
+[0m09:18:53.080245 [info ] [MainThread]: 
+[0m09:18:53.080729 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m09:18:53.081570 [debug] [ThreadPool]: Acquiring new postgres connection 'list_aiacademy_sovetbekuulu_datamart'
+[0m09:18:53.104527 [debug] [ThreadPool]: Using postgres connection "list_aiacademy_sovetbekuulu_datamart"
+[0m09:18:53.104912 [debug] [ThreadPool]: On list_aiacademy_sovetbekuulu_datamart: BEGIN
+[0m09:18:53.105133 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m09:18:53.110317 [debug] [ThreadPool]: SQL status: BEGIN in 0.005 seconds
+[0m09:18:53.110851 [debug] [ThreadPool]: Using postgres connection "list_aiacademy_sovetbekuulu_datamart"
+[0m09:18:53.111210 [debug] [ThreadPool]: On list_aiacademy_sovetbekuulu_datamart: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "connection_name": "list_aiacademy_sovetbekuulu_datamart"} */
+select
+      'aiacademy' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'sovetbekuulu_datamart'
+    union all
+    select
+      'aiacademy' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'sovetbekuulu_datamart'
+    union all
+    select
+      'aiacademy' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'sovetbekuulu_datamart'
+  
+[0m09:18:53.116885 [debug] [ThreadPool]: SQL status: SELECT 5 in 0.005 seconds
+[0m09:18:53.118508 [debug] [ThreadPool]: On list_aiacademy_sovetbekuulu_datamart: ROLLBACK
+[0m09:18:53.119008 [debug] [ThreadPool]: On list_aiacademy_sovetbekuulu_datamart: Close
+[0m09:18:53.123453 [debug] [MainThread]: Using postgres connection "master"
+[0m09:18:53.123787 [debug] [MainThread]: On master: BEGIN
+[0m09:18:53.124002 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m09:18:53.128578 [debug] [MainThread]: SQL status: BEGIN in 0.004 seconds
+[0m09:18:53.129121 [debug] [MainThread]: Using postgres connection "master"
+[0m09:18:53.129578 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m09:18:53.137812 [debug] [MainThread]: SQL status: SELECT 146 in 0.008 seconds
+[0m09:18:53.141295 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '559301f5-22cb-4e86-ab89-5341f95da33f', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x790d95274f50>]}
+[0m09:18:53.141861 [debug] [MainThread]: On master: ROLLBACK
+[0m09:18:53.142237 [debug] [MainThread]: Using postgres connection "master"
+[0m09:18:53.142450 [debug] [MainThread]: On master: BEGIN
+[0m09:18:53.142740 [debug] [MainThread]: SQL status: BEGIN in 0.000 seconds
+[0m09:18:53.142945 [debug] [MainThread]: On master: COMMIT
+[0m09:18:53.143124 [debug] [MainThread]: Using postgres connection "master"
+[0m09:18:53.143303 [debug] [MainThread]: On master: COMMIT
+[0m09:18:53.143535 [debug] [MainThread]: SQL status: COMMIT in 0.000 seconds
+[0m09:18:53.143750 [debug] [MainThread]: On master: Close
+[0m09:18:53.144109 [info ] [MainThread]: Concurrency: 2 threads (target='dev')
+[0m09:18:53.144364 [info ] [MainThread]: 
+[0m09:18:53.146633 [debug] [Thread-1 (]: Began running node test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075
+[0m09:18:53.147176 [debug] [Thread-2 (]: Began running node test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380
+[0m09:18:53.147679 [info ] [Thread-1 (]: 1 of 8 START test not_null_dm_company_summary_cik .............................. [RUN]
+[0m09:18:53.148180 [info ] [Thread-2 (]: 2 of 8 START test not_null_dm_company_summary_filings_cnt ...................... [RUN]
+[0m09:18:53.148862 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_aiacademy_sovetbekuulu_datamart, now test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075)
+[0m09:18:53.149370 [debug] [Thread-2 (]: Acquiring new postgres connection 'test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380'
+[0m09:18:53.149748 [debug] [Thread-1 (]: Began compiling node test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075
+[0m09:18:53.150099 [debug] [Thread-2 (]: Began compiling node test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380
+[0m09:18:53.161842 [debug] [Thread-1 (]: Writing injected SQL for node "test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075"
+[0m09:18:53.164835 [debug] [Thread-2 (]: Writing injected SQL for node "test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380"
+[0m09:18:53.165491 [debug] [Thread-2 (]: Began executing node test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380
+[0m09:18:53.170933 [debug] [Thread-1 (]: Began executing node test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075
+[0m09:18:53.174967 [debug] [Thread-2 (]: Writing runtime sql for node "test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380"
+[0m09:18:53.176733 [debug] [Thread-1 (]: Writing runtime sql for node "test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075"
+[0m09:18:53.177292 [debug] [Thread-2 (]: Using postgres connection "test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380"
+[0m09:18:53.177594 [debug] [Thread-1 (]: Using postgres connection "test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075"
+[0m09:18:53.177859 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380: BEGIN
+[0m09:18:53.178138 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075: BEGIN
+[0m09:18:53.178454 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m09:18:53.178718 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m09:18:53.183047 [debug] [Thread-2 (]: SQL status: BEGIN in 0.005 seconds
+[0m09:18:53.183429 [debug] [Thread-1 (]: SQL status: BEGIN in 0.005 seconds
+[0m09:18:53.183761 [debug] [Thread-2 (]: Using postgres connection "test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380"
+[0m09:18:53.184047 [debug] [Thread-1 (]: Using postgres connection "test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075"
+[0m09:18:53.184314 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select filings_cnt
+from "aiacademy"."sovetbekuulu_datamart"."dm_company_summary"
+where filings_cnt is null
+
+
+
+      
+    ) dbt_internal_test
+[0m09:18:53.184586 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select cik
+from "aiacademy"."sovetbekuulu_datamart"."dm_company_summary"
+where cik is null
+
+
+
+      
+    ) dbt_internal_test
+[0m09:18:53.185368 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.000 seconds
+[0m09:18:53.188371 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075: ROLLBACK
+[0m09:18:53.188819 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.004 seconds
+[0m09:18:53.190438 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380: ROLLBACK
+[0m09:18:53.190813 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075: Close
+[0m09:18:53.191643 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380: Close
+[0m09:18:53.191373 [info ] [Thread-1 (]: 1 of 8 PASS not_null_dm_company_summary_cik .................................... [[32mPASS[0m in 0.04s]
+[0m09:18:53.192260 [debug] [Thread-1 (]: Finished running node test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075
+[0m09:18:53.193212 [debug] [Thread-1 (]: Began running node test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86
+[0m09:18:53.192845 [info ] [Thread-2 (]: 2 of 8 PASS not_null_dm_company_summary_filings_cnt ............................ [[32mPASS[0m in 0.04s]
+[0m09:18:53.193668 [info ] [Thread-1 (]: 3 of 8 START test not_null_dm_company_summary_ticker ........................... [RUN]
+[0m09:18:53.194193 [debug] [Thread-2 (]: Finished running node test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380
+[0m09:18:53.194566 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.sovetbekuulu_dbt.not_null_dm_company_summary_cik.c84e394075, now test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86)
+[0m09:18:53.194935 [debug] [Thread-2 (]: Began running node test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d
+[0m09:18:53.195257 [debug] [Thread-1 (]: Began compiling node test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86
+[0m09:18:53.195570 [info ] [Thread-2 (]: 4 of 8 START test relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_  [RUN]
+[0m09:18:53.198629 [debug] [Thread-1 (]: Writing injected SQL for node "test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86"
+[0m09:18:53.199037 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.sovetbekuulu_dbt.not_null_dm_company_summary_filings_cnt.f4f31e6380, now test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d)
+[0m09:18:53.199420 [debug] [Thread-2 (]: Began compiling node test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d
+[0m09:18:53.204980 [debug] [Thread-2 (]: Writing injected SQL for node "test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d"
+[0m09:18:53.205450 [debug] [Thread-1 (]: Began executing node test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86
+[0m09:18:53.207216 [debug] [Thread-1 (]: Writing runtime sql for node "test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86"
+[0m09:18:53.207668 [debug] [Thread-2 (]: Began executing node test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d
+[0m09:18:53.209326 [debug] [Thread-2 (]: Writing runtime sql for node "test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d"
+[0m09:18:53.209653 [debug] [Thread-1 (]: Using postgres connection "test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86"
+[0m09:18:53.209988 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86: BEGIN
+[0m09:18:53.210241 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m09:18:53.210617 [debug] [Thread-2 (]: Using postgres connection "test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d"
+[0m09:18:53.210877 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d: BEGIN
+[0m09:18:53.211095 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m09:18:53.215123 [debug] [Thread-2 (]: SQL status: BEGIN in 0.004 seconds
+[0m09:18:53.215644 [debug] [Thread-1 (]: SQL status: BEGIN in 0.005 seconds
+[0m09:18:53.216029 [debug] [Thread-2 (]: Using postgres connection "test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d"
+[0m09:18:53.216378 [debug] [Thread-1 (]: Using postgres connection "test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86"
+[0m09:18:53.216745 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+with child as (
+    select cik as from_field
+    from "aiacademy"."sovetbekuulu_datamart"."dm_company_summary"
+    where cik is not null
+),
+
+parent as (
+    select cik as to_field
+    from "aiacademy"."sovetbekuulu_dds"."dds_dim_company"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+      
+    ) dbt_internal_test
+[0m09:18:53.217101 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select ticker
+from "aiacademy"."sovetbekuulu_datamart"."dm_company_summary"
+where ticker is null
+
+
+
+      
+    ) dbt_internal_test
+[0m09:18:53.218485 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.001 seconds
+[0m09:18:53.218799 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.001 seconds
+[0m09:18:53.219891 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86: ROLLBACK
+[0m09:18:53.220912 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d: ROLLBACK
+[0m09:18:53.221310 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d: Close
+[0m09:18:53.221595 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86: Close
+[0m09:18:53.222105 [info ] [Thread-2 (]: 4 of 8 PASS relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_  [[32mPASS[0m in 0.02s]
+[0m09:18:53.223097 [debug] [Thread-2 (]: Finished running node test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d
+[0m09:18:53.222503 [info ] [Thread-1 (]: 3 of 8 PASS not_null_dm_company_summary_ticker ................................. [[32mPASS[0m in 0.03s]
+[0m09:18:53.223743 [debug] [Thread-2 (]: Began running node test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb
+[0m09:18:53.224407 [debug] [Thread-1 (]: Finished running node test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86
+[0m09:18:53.224824 [info ] [Thread-2 (]: 5 of 8 START test source_not_null_dds_dds_dim_company_cik ...................... [RUN]
+[0m09:18:53.225311 [debug] [Thread-1 (]: Began running node test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84
+[0m09:18:53.225833 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.sovetbekuulu_dbt.relationships_dm_company_summary_cik__cik__source_dds_dds_dim_company_.a49965205d, now test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb)
+[0m09:18:53.226271 [info ] [Thread-1 (]: 6 of 8 START test source_not_null_dds_dds_fact_filing_accession_number ......... [RUN]
+[0m09:18:53.226729 [debug] [Thread-2 (]: Began compiling node test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb
+[0m09:18:53.227170 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.sovetbekuulu_dbt.not_null_dm_company_summary_ticker.9e8f90fb86, now test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84)
+[0m09:18:53.231625 [debug] [Thread-2 (]: Writing injected SQL for node "test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb"
+[0m09:18:53.232038 [debug] [Thread-1 (]: Began compiling node test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84
+[0m09:18:53.234797 [debug] [Thread-1 (]: Writing injected SQL for node "test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84"
+[0m09:18:53.235226 [debug] [Thread-2 (]: Began executing node test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb
+[0m09:18:53.236734 [debug] [Thread-2 (]: Writing runtime sql for node "test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb"
+[0m09:18:53.237071 [debug] [Thread-1 (]: Began executing node test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84
+[0m09:18:53.238556 [debug] [Thread-1 (]: Writing runtime sql for node "test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84"
+[0m09:18:53.238938 [debug] [Thread-2 (]: Using postgres connection "test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb"
+[0m09:18:53.239203 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb: BEGIN
+[0m09:18:53.239465 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m09:18:53.239716 [debug] [Thread-1 (]: Using postgres connection "test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84"
+[0m09:18:53.240078 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84: BEGIN
+[0m09:18:53.240306 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m09:18:53.243664 [debug] [Thread-1 (]: SQL status: BEGIN in 0.003 seconds
+[0m09:18:53.244126 [debug] [Thread-1 (]: Using postgres connection "test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84"
+[0m09:18:53.244432 [debug] [Thread-2 (]: SQL status: BEGIN in 0.005 seconds
+[0m09:18:53.244730 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select accession_number
+from "aiacademy"."sovetbekuulu_dds"."dds_fact_filing"
+where accession_number is null
+
+
+
+      
+    ) dbt_internal_test
+[0m09:18:53.245004 [debug] [Thread-2 (]: Using postgres connection "test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb"
+[0m09:18:53.245284 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select cik
+from "aiacademy"."sovetbekuulu_dds"."dds_dim_company"
+where cik is null
+
+
+
+      
+    ) dbt_internal_test
+[0m09:18:53.245915 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.001 seconds
+[0m09:18:53.246167 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.001 seconds
+[0m09:18:53.247197 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84: ROLLBACK
+[0m09:18:53.248165 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb: ROLLBACK
+[0m09:18:53.248520 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84: Close
+[0m09:18:53.248757 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb: Close
+[0m09:18:53.249227 [info ] [Thread-1 (]: 6 of 8 PASS source_not_null_dds_dds_fact_filing_accession_number ............... [[32mPASS[0m in 0.02s]
+[0m09:18:53.249591 [info ] [Thread-2 (]: 5 of 8 PASS source_not_null_dds_dds_dim_company_cik ............................ [[32mPASS[0m in 0.02s]
+[0m09:18:53.250119 [debug] [Thread-1 (]: Finished running node test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84
+[0m09:18:53.250492 [debug] [Thread-2 (]: Finished running node test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb
+[0m09:18:53.250809 [debug] [Thread-1 (]: Began running node test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885
+[0m09:18:53.251191 [debug] [Thread-2 (]: Began running node test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1
+[0m09:18:53.251481 [info ] [Thread-1 (]: 7 of 8 START test source_unique_dds_dds_fact_filing_accession_number ........... [RUN]
+[0m09:18:53.251758 [info ] [Thread-2 (]: 8 of 8 START test unique_dm_company_summary_cik ................................ [RUN]
+[0m09:18:53.252096 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.sovetbekuulu_dbt.source_not_null_dds_dds_fact_filing_accession_number.afad3d8b84, now test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885)
+[0m09:18:53.252411 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.sovetbekuulu_dbt.source_not_null_dds_dds_dim_company_cik.f437b0eaeb, now test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1)
+[0m09:18:53.252666 [debug] [Thread-1 (]: Began compiling node test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885
+[0m09:18:53.252948 [debug] [Thread-2 (]: Began compiling node test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1
+[0m09:18:53.257341 [debug] [Thread-1 (]: Writing injected SQL for node "test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885"
+[0m09:18:53.260107 [debug] [Thread-2 (]: Writing injected SQL for node "test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1"
+[0m09:18:53.260650 [debug] [Thread-1 (]: Began executing node test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885
+[0m09:18:53.260927 [debug] [Thread-2 (]: Began executing node test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1
+[0m09:18:53.262513 [debug] [Thread-1 (]: Writing runtime sql for node "test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885"
+[0m09:18:53.264033 [debug] [Thread-2 (]: Writing runtime sql for node "test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1"
+[0m09:18:53.264516 [debug] [Thread-1 (]: Using postgres connection "test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885"
+[0m09:18:53.264776 [debug] [Thread-2 (]: Using postgres connection "test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1"
+[0m09:18:53.265029 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885: BEGIN
+[0m09:18:53.265263 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1: BEGIN
+[0m09:18:53.265513 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m09:18:53.265736 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m09:18:53.270420 [debug] [Thread-2 (]: SQL status: BEGIN in 0.004 seconds
+[0m09:18:53.270946 [debug] [Thread-1 (]: SQL status: BEGIN in 0.005 seconds
+[0m09:18:53.271376 [debug] [Thread-2 (]: Using postgres connection "test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1"
+[0m09:18:53.271807 [debug] [Thread-1 (]: Using postgres connection "test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885"
+[0m09:18:53.272217 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    cik as unique_field,
+    count(*) as n_records
+
+from "aiacademy"."sovetbekuulu_datamart"."dm_company_summary"
+where cik is not null
+group by cik
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m09:18:53.272693 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885: /* {"app": "dbt", "dbt_version": "1.8.8", "profile_name": "sovetbekuulu", "target_name": "dev", "node_id": "test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    accession_number as unique_field,
+    count(*) as n_records
+
+from "aiacademy"."sovetbekuulu_dds"."dds_fact_filing"
+where accession_number is not null
+group by accession_number
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m09:18:53.273921 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.001 seconds
+[0m09:18:53.275061 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1: ROLLBACK
+[0m09:18:53.275512 [debug] [Thread-2 (]: On test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1: Close
+[0m09:18:53.276428 [info ] [Thread-2 (]: 8 of 8 PASS unique_dm_company_summary_cik ...................................... [[32mPASS[0m in 0.02s]
+[0m09:18:53.276868 [debug] [Thread-2 (]: Finished running node test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1
+[0m09:18:53.281930 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.009 seconds
+[0m09:18:53.283216 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885: ROLLBACK
+[0m09:18:53.283690 [debug] [Thread-1 (]: On test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885: Close
+[0m09:18:53.284228 [info ] [Thread-1 (]: 7 of 8 PASS source_unique_dds_dds_fact_filing_accession_number ................. [[32mPASS[0m in 0.03s]
+[0m09:18:53.284667 [debug] [Thread-1 (]: Finished running node test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885
+[0m09:18:53.285618 [debug] [MainThread]: Using postgres connection "master"
+[0m09:18:53.285892 [debug] [MainThread]: On master: BEGIN
+[0m09:18:53.286096 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m09:18:53.291038 [debug] [MainThread]: SQL status: BEGIN in 0.005 seconds
+[0m09:18:53.291608 [debug] [MainThread]: On master: COMMIT
+[0m09:18:53.291952 [debug] [MainThread]: Using postgres connection "master"
+[0m09:18:53.292270 [debug] [MainThread]: On master: COMMIT
+[0m09:18:53.292770 [debug] [MainThread]: SQL status: COMMIT in 0.000 seconds
+[0m09:18:53.293020 [debug] [MainThread]: On master: Close
+[0m09:18:53.293371 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m09:18:53.293582 [debug] [MainThread]: Connection 'test.sovetbekuulu_dbt.source_unique_dds_dds_fact_filing_accession_number.e496449885' was properly closed.
+[0m09:18:53.293760 [debug] [MainThread]: Connection 'test.sovetbekuulu_dbt.unique_dm_company_summary_cik.2f58ad22c1' was properly closed.
+[0m09:18:53.294014 [info ] [MainThread]: 
+[0m09:18:53.294248 [info ] [MainThread]: Finished running 8 data tests in 0 hours 0 minutes and 0.21 seconds (0.21s).
+[0m09:18:53.295180 [debug] [MainThread]: Command end result
+[0m09:18:53.364597 [info ] [MainThread]: 
+[0m09:18:53.365000 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m09:18:53.365236 [info ] [MainThread]: 
+[0m09:18:53.365458 [info ] [MainThread]: Done. PASS=8 WARN=0 ERROR=0 SKIP=0 TOTAL=8
+[0m09:18:53.366098 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 0.67685056, "process_user_time": 1.336324, "process_kernel_time": 0.107383, "process_mem_max_rss": "117692", "process_in_blocks": "1224", "process_out_blocks": "1952"}
+[0m09:18:53.366523 [debug] [MainThread]: Command `dbt test` succeeded at 09:18:53.366451 after 0.68 seconds
+[0m09:18:53.366817 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x790d993fa950>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x790d993f9b10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x790d993f9b90>]}
+[0m09:18:53.367102 [debug] [MainThread]: Flushing usage events

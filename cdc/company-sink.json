@@ -1,0 +1,19 @@
+{
+  "name": "company-sink-sovetbekuulu",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+    "connection.url": "jdbc:postgresql://postgres:5432/aiacademy",
+    "connection.username": "sovetbekuulu",
+    "connection.password": "${PG_PASSWORD}",
+    "topics": "sovetbekuulu.sovetbekuulu.company",
+    "table.name.format": "sovetbekuulu_ods.ods_company",
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+    "primary.key.mode": "record_key",
+    "schema.evolution": "none",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "true",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "true"
+  }
+}
